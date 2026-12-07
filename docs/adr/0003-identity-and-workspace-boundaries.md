@@ -1,0 +1,15 @@
+# ADR 0003 — Identity and workspace boundaries
+
+Status: implemented for F2.
+
+The root API and permissions specs define the workspace boundaries. ASP.NET Core Identity stores GUID accounts in PostgreSQL. Operators provision accounts through a CLI that reads the password on standard input. Public registration has no endpoint. The JSON login accepts an email or username. Use HTTPS, a Secure and HttpOnly cookie, and an identity-bound CSRF token on all unsafe API requests. A client gets a token at `GET /api/v1/auth/csrf` and sends it in `X-CSRF-TOKEN`. It must refresh the token after the session identity changes.
+
+Organisation Owner and Admin roles confer an administrative view of projects and permission to manage their rosters. Project roles confer workspace membership. F2 grants project roster management through organisation management authority. More granular project delegation belongs to F3. Administrators may manage regular organisation members. The Owner controls Admin appointment, ownership transfer, and organisation deletion. Transfer uses the existing organisation member PATCH with role `Owner`, promoting the target and making the former Owner an Admin in one transaction. Organisation creation establishes and audits the initial Owner. Project creation audits the existing organisation management authority and leaves the roster empty. The memberships remain distinct, and project administration does not confer any source grants.
+
+Database constraints bind project members and preferences to the same organisation and project. Management mutations and their audit records commit together at serializable isolation. Archive disables ordinary project access and own preferences. Membership deletion cascades to dependent project membership and preference rows. Collection cursors are bounded, authenticated, expiring, and scoped to their user and collection.
+
+The optional local fixture stack uses explicitly marked development accounts and a separate Compose project. The authentication middleware rejects fixture credentials and sessions when either Development mode or fixture opt-in is absent. Ordinary accounts retain the Identity password policy. The fixture state is inserted transactionally and survives container restart. The current slice uses the application's local Data Protection key storage. Persisted and protected deployment keys remain part of the planned operational work.
+
+F3 still owns access grants, central governance, and audit access. The F11 workspace flow owns last-project selection. Provider execution and live data routes follow their existing delivery gates.
+
+F6 stores protected tickets in PostgreSQL behind per-session cookie keys. Logout removes only the current ticket, and a copied cookie for that session subsequently fails. Sign out before signing in as another user. Sessions have an eight-hour sliding expiration, and successful sign-ins clean up expired tickets in bounded batches. Login is limited to 60 requests per minute per peer IP per process. Persisting and protecting the application key ring remains deployment work.

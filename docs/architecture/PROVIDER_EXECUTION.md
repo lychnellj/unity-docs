@@ -1,0 +1,12 @@
+# Provider execution
+Status: proposed concrete execution design within approved direction.
+
+Core pipeline: resolve server-side project/source/resource -> authenticate and authorize membership, role, grants and governance -> check actual capability -> select permitted credential -> verify native visibility -> acquire scoped native client -> execute bounded operation -> normalize safe envelope with native payload -> recheck access/identity version -> return no-store response and appropriate audit. Discovery itself requires scoped source access and filters results before disclosure. No direct driver access from controllers or other providers.
+
+Registry maps provider IDs to DI implementations and capability handlers; no scattered provider switches in core. Shared helpers for token protection, error mapping conventions, limits, encoding primitives and diagnostics; native adapters own query construction, native timeouts and cancellation, authentication and mapping. No large mandatory base class. Separate relational/document/object renderers selected by capability; unknown capability not exposed. Common error categories authentication, denied, unavailable/not found, unsupported, invalid, timeout, rate limit, conflict, encoding failure and unknown; safe Problem Details, no native exception text. Conceal hidden resources.
+
+Defaults: connection 5s, preview 15s, discovery 30s; 50 records default, 500 max, 2 MB response, 5 concurrent operations/source, refresh 15s min 5s; enforce native limits and bounded streaming before materialization, no automatic preview retries. Apply separate object byte and lookup limits; propose exact values in ADR. No overlapping polls, cancel on switch, discard late responses. Restrict approved network targets, TLS validation, egress, DNS/redirect handling and cloud metadata access; no arbitrary URLs or SQL. Native driver pools keyed by credential context; see credential spec. Audit changes, not raw records or every poll. Contract tests and real integration tests mandatory; no production credentials in agent work.
+
+
+## Reference orchestration boundary
+Core dispatches source extraction and target lookup as separate authorized operations, with their own selected credentials, native visibility and shared overall request budget. Only the minimal typed reference value crosses the adapter boundary, never credentials, source payloads or driver objects. Both endpoints must remain authorized before returning results. No direct provider-to-provider calls. Use existing registry and execution pipeline, not a new service.
