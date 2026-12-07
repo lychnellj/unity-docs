@@ -75,7 +75,7 @@ Required additional tests: member of A cannot access B by guessed IDs, role gran
 
 ## Delivery tiers
 
-See docs/DELIVERY_PLAN.md for minimum and full delivery scope. Mandatory endpoint families describe the full target; configurable policy administration, native/composite relationships and additional providers are deferred in the minimum tier. Expose only implemented and verified operations. Fixed governance policy enforcement, authorised label/attribute assignment, project isolation, granular grants, delegation, audit and all applicable negative tests remain mandatory. No weaker authorization path is permitted.
+See [API_SPEC.md](API_SPEC.md#delivery-tiers) and docs/DELIVERY_PLAN.md.
 
 
 ## External identity and reference access

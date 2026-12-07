@@ -271,13 +271,7 @@ The fallback uses restricted project-shared credentials. The expanded target sup
 
 ## Project workspace boundary
 
-Organisation is the administrative tenant; Project is the isolated workspace. A user has an OrganisationMember and a separate ProjectMember for each project, with ProjectAdmin, Member or Viewer role. Organisation Owner/Admin can administer projects and membership but receive no implicit project data access. ProjectAdmin manages sources and grants only within explicit delegation authority; governance authority remains separate. No self-grant or indirect escalation through membership or role changes. Bootstrap project management authority explicitly and audit it.
-
-Every source registration, credential, catalog item, field, tag, relationship, grant, project policy, subject attribute and project audit event belongs to exactly one project. Enforce organisation/project consistency with composite foreign keys and scoped unique constraints. Organisation policy is a mandatory floor; project policies may tighten but never weaken it. Organisation-wide audit is administrative only and must not expose restricted project data. Project removal or organisation membership removal invalidates access; no cross-project joins, relationships, search or aggregate counts in MVP. Separate registrations may point to the same external database, with independent credentials and metadata; external changes can still affect both registrations.
-
-Resolve project ownership server-side on every operation, verify organisation and project membership, project role ceiling, scoped grants, governance and capability. Organisation-level administration is a separate management path, not a bypass for data access. Grant subjects are ProjectMember IDs or project roles, never organisation roles. Scope tokens, client pools, cache keys, audit and preferences by project. On switch cancel outstanding requests and polls, discard late responses and clear previous previews and sensitive cache; load only authorised project data. Remember last accessible project per user and organisation; revalidate on return. No project ID supplied by the client is proof of access.
-
-MVP: create/list/update/archive projects, manage existing members, project switcher, project-specific preferences and isolation tests. Archive disables data access and polling without deleting external data. Shared registrations, cross-project graphs and aggregation are roadmap; custom dashboards stretch.
+Organisation is the administrative tenant; Project is the isolated workspace. The full rules are defined once in `docs/api/PERMISSIONS.md` (Project workspace boundary); read them there.
 
 ## 6. Live exploration and refresh behaviour
 
@@ -513,7 +507,7 @@ The selected Unity palette is:
 -   Muted eucalyptus is the confirmed secondary colour. Keep it calm and
     restrained; do not replace it with a bright saturated teal.
 -   Warm orange is reserved for high-value actions such as **Add
-    source**, **Create organisation**, and **Invite member**.
+    source**, **Create organisation**, and **Add member**.
 -   Do not use orange indiscriminately for navigation, decoration, or
     ordinary status labels.
 -   Use neutral backgrounds and restrained borders to keep the interface
@@ -570,7 +564,9 @@ rather than faked.
 
 ## 11. Architecture Decision Records
 
-Create and maintain `/docs/adr/`. An ADR should include:
+Create and maintain ADRs in the code repository's `docs/adr/` only. This
+documentation repository keeps no copies (see `docs/adr/README.md`). An
+ADR should include:
 
 -   Context.
 -   Options considered.
@@ -615,6 +611,10 @@ when evidence changes the decision.
 Follow docs/DELIVERY_PLAN.md for the fallback-first sequence, weekly gates and 51 SP minimum / 68 SP original target / 83 SP expanded target. Build a verified PostgreSQL vertical slice, then MongoDB and the complete minimum workspace, metadata and manual graph workflow before integrating optional extensions. The scope priorities below describe the full target; delivery priority is governed by DELIVERY_PLAN.md. Security requirements apply at every level.
 
 ### Scope priorities
+
+This list describes the full target. SQL Server and S3/MinIO are
+full-target additions (E1, E2) in DELIVERY_PLAN.md, not part of the
+51 SP minimum.
 
 **Must have** - Authentication. - Organisations and memberships. - Role
 and source-level authorization. - PostgreSQL, SQL Server, MongoDB, and
