@@ -68,7 +68,7 @@ The reader source projection carries only the source ID, name, provider and safe
 
 ## Initial DTO conventions
 
-- Login: `{email,password}`; response safe user summary, cookie set. Account provisioning via explicitly authorised bootstrap/admin workflow; public registration decision requires ADR.
+- Login: `{email,password}` or `{userName,password}`; response safe user summary, cookie set. Accounts are provisioned by an operator CLI; there is no public registration endpoint (ADR 0003).
 - Source create: `{name,provider,configuration,credentials}`; provider-specific allowlisted typed configuration, no raw connection strings. Response `{id,name,provider,capabilities,status}`; credentials write-only. Source PATCH excludes credentials. Connection test returns safe status and duration.
 - Grant create: `{projectMemberId,role,permission}` exactly one subject; scope from route, never trust body tenant/source IDs. Response includes grant ID, scope, subject, permission, grantor and timestamp. Duplicate grant 409. Expiry stretch. Effective permission response distinguishes granted permissions from currently supported operations; no information about concealed resources.
 - Resource descriptor: `{id,sourceId,parentId,name,kind,capabilities,attributes}`; fields include ID, path, common/native type, nullable/key/inferred flags. Filter provider attributes for sensitivity.
@@ -88,13 +88,7 @@ OpenAPI YAML is deferred until exact DTOs and routes are approved; generate and 
 
 ## Project workspace boundary
 
-Organisation is the administrative tenant; Project is the isolated workspace. A user has an OrganisationMember and a separate ProjectMember for each project, with ProjectAdmin, Member or Viewer role. Organisation Owner/Admin can administer projects and membership but receive no implicit project data access. ProjectAdmin manages sources and grants only within explicit delegation authority; governance authority remains separate. No self-grant or indirect escalation through membership or role changes. Bootstrap project management authority explicitly and audit it.
-
-Every source registration, credential, catalog item, field, tag, relationship, grant, project policy, subject attribute and project audit event belongs to exactly one project. Enforce organisation/project consistency with composite foreign keys and scoped unique constraints. Organisation policy is a mandatory floor; project policies may tighten but never weaken it. Organisation-wide audit is administrative only and must not expose restricted project data. Project removal or organisation membership removal invalidates access; no cross-project joins, relationships, search or aggregate counts in MVP. Separate registrations may point to the same external database, with independent credentials and metadata; external changes can still affect both registrations.
-
-Resolve project ownership server-side on every operation, verify organisation and project membership, project role ceiling, scoped grants, governance and capability. Organisation-level administration is a separate management path, not a bypass for data access. Grant subjects are ProjectMember IDs or project roles, never organisation roles. Scope tokens, client pools, cache keys, audit and preferences by project. On switch cancel outstanding requests and polls, discard late responses and clear previous previews and sensitive cache; load only authorised project data. Remember last accessible project per user and organisation; revalidate on return. No project ID supplied by the client is proof of access.
-
-MVP: create/list/update/archive projects, manage existing members, project switcher, project-specific preferences and isolation tests. Archive disables data access and polling without deleting external data. Shared registrations, cross-project graphs and aggregation are roadmap; custom dashboards stretch.
+The workspace rules are defined once in [PERMISSIONS.md](PERMISSIONS.md#project-workspace-boundary). The project DTOs follow.
 
 Project create: `{name,description}`; project membership create: `{organisationMemberId,role}`; PATCH project accepts name, description and archive state only. Last active project is an own-user preference, validated on use. All child IDs must resolve to the same project, including tag assignments and relationship mappings.
 
