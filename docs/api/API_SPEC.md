@@ -20,7 +20,7 @@ Paths relative to base. M = mandatory, S = stretch, R = roadmap. Collection resp
 | GET/PATCH | /projects/{projectId} | Read/update/archive project | M |
 | GET/POST | /projects/{projectId}/members | List/add existing organisation member | M |
 | PATCH/DELETE | /projects/{projectId}/members/{memberId} | Change/remove project member | M |
-| GET/PATCH | /projects/{projectId}/preferences/me | Own project preferences | M |
+| GET/PATCH | /projects/{projectId}/preferences/me | Own project preferences: `refreshSeconds` 0 (off) or 5–3600, `previewLimit` 1–500 | M |
 | GET/POST | /organisations/{orgId}/governance/policies | Organisation policy floor | M |
 | GET | /organisations/{orgId}/audit | Administrative audit only | M |
 | GET | /providers | Supported capabilities | M |
@@ -57,7 +57,7 @@ Paths relative to base. M = mandatory, S = stretch, R = roadmap. Collection resp
 | PUT | /projects/{projectId}/members/{memberId}/attributes | Manage attributes | M |
 | PUT | /projects/{projectId}/governance/mode | Change mode | M |
 | GET | /projects/{projectId}/audit | Filtered audit | M |
-| GET/PATCH | /users/me/preferences | Own preferences | M |
+| GET/PUT | /users/me/preferences | Own account preferences: `lastProjectId`, re-checked for visibility on read; `null` when the project is no longer visible or is archived | M |
 | POST | /resources/{id}/records | Insert record | S |
 | PATCH | /resources/{id}/records/{recordId} | Update record | S |
 | DELETE | /resources/{id}/records/{recordId} | Delete record | R |
