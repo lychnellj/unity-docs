@@ -26,7 +26,7 @@ Historical original-target baseline: 68 SP across six weeks; current expanded ta
 | S2-04 | Catalog, field discovery, reconciliation and search | 3 |
 | S2-05 | Tags, provenance and governance metadata | 2 |
 | S2-06 | Relationship model, native keys and validation API | 3 |
-| S2-07 | Project switcher, dashboard, explorer and polling | 5 |
+| S2-07 | Project switcher, dashboard, explorer and polling (done as F11, ADR 0012) | 5 |
 | S2-08 | Provider integration verification | 2 |
 | — | Total | 24 |
 
