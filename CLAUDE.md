@@ -608,13 +608,13 @@ when evidence changes the decision.
 
 ## 12. Six-week delivery plan
 
-Follow docs/DELIVERY_PLAN.md for the fallback-first sequence, weekly gates and 51 SP minimum / 68 SP original target / 83 SP expanded target. Build a verified PostgreSQL vertical slice, then MongoDB and the complete minimum workspace, metadata and manual graph workflow before integrating optional extensions. The scope priorities below describe the full target; delivery priority is governed by DELIVERY_PLAN.md. Security requirements apply at every level.
+Follow docs/DELIVERY_PLAN.md for the fallback-first sequence, weekly gates and 53 SP minimum / 70 SP original target / 85 SP expanded target. Build a verified PostgreSQL vertical slice, then MongoDB and the complete minimum workspace, metadata and manual graph workflow before integrating optional extensions. The scope priorities below describe the full target; delivery priority is governed by DELIVERY_PLAN.md. Security requirements apply at every level.
 
 ### Scope priorities
 
 This list describes the full target. SQL Server and S3/MinIO are
 full-target additions (E1, E2) in DELIVERY_PLAN.md, not part of the
-51 SP minimum.
+53 SP minimum.
 
 **Must have** - Authentication. - Organisations and memberships. - Role
 and source-level authorization. - PostgreSQL, SQL Server, MongoDB, and
@@ -771,7 +771,7 @@ Unity unifies access, management, exploration and relationships, not data models
 - docs/architecture/PROVIDER_EXECUTION.md
 - docs/security/CREDENTIAL_MANAGEMENT.md
 - docs/architecture/RELATIONSHIP_RESOLUTION.md
-Delivery: 51 SP fallback, 68 SP original target, 83 SP expanded target (15 incremental SP including visibility verification). See DELIVERY_PLAN.md; estimates provisional. Earlier 68 SP references describe original scope only.
+Delivery: 53 SP fallback, 70 SP original target, 85 SP expanded target (15 incremental SP including visibility verification). See DELIVERY_PLAN.md; estimates provisional. Earlier 68 SP references describe original scope only.
 
 
 ## Minimal reference interoperability

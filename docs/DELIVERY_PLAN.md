@@ -1,8 +1,8 @@
 # Unity — fallback-first delivery plan
 
-Status: fallback-first sequencing for 51/68/83 SP delivery targets. One codebase, one architecture, no fallback branch. The minimum is a complete product, not a prototype. Estimates include agent coordination, human review and verification; recalibrate after week one.
+Status: fallback-first sequencing for 53/70/85 SP delivery targets. One codebase, one architecture, no fallback branch. The minimum is a complete product, not a prototype. Estimates include agent coordination, human review and verification; recalibrate after week one.
 
-## Minimum backlog (51 SP)
+## Minimum backlog (53 SP)
 
 | ID | Work package | SP | Depends on |
 |---|---|---:|---|
@@ -16,7 +16,7 @@ Status: fallback-first sequencing for 51/68/83 SP delivery targets. One codebase
 | F8 | Catalog, fields, basic refresh and filtered search | 2 | F5 |
 | F9 | Tags, provenance, structured labels | 1 | F3, F8 |
 | F10 | Manual relationships, simple field mapping and existence checks | 1 | F8 |
-| F10.5 | [Reader source navigation and governed label onboarding](features/F10.5-BROWSE-AND-LABEL-ONBOARDING.md), with API regression gate | TBD | F7–F10 |
+| F10.5 | [Reader source navigation and governed label onboarding](features/F10.5-BROWSE-AND-LABEL-ONBOARDING.md), with API regression gate. Done; ADR 0011 | 2 | F7–F10 |
 | F11 | Workspace switcher, dashboard, explorer and polling, with JetBrains Mono as the default UI font. Verify project-to-preview browsing without search | 5 | F2–F5, F10.5 |
 | F12 | Provider integration verification, including F10.5 browse/search parity and governed onboarding | 2 | F7–F11, F10.5 |
 | F13 | Basic interactive graph and manual editing | 2 | F10 |
@@ -25,9 +25,9 @@ Status: fallback-first sequencing for 51/68/83 SP delivery targets. One codebase
 | F16 | Accessibility and usability | 1 | F11, F13, F14 |
 | F17 | Deployment, recovery and documentation | 2 | F15 |
 | F18 | Bug fixes, demo and contingency | 2 | F15–F17 |
-| | Baseline total before F10.5 estimate | 51 | |
+| | Total | 53 | |
 
-Baseline sprint allocation: F1–F6 = 23; F7–F12 = 14; F13–F18 = 14. Estimate F10.5 and reforecast before treating the baseline totals as current. Start F11 shell and F14 components earlier against approved contracts; integrate as soon as their dependencies are ready. Estimates are aggressive, especially governance, graph and administration; do not treat them as time guarantees. Accessibility acceptance criteria and final security checks are unchanged.
+Sprint allocation: F1–F6 = 23; F7–F12 including F10.5 = 16; F13–F18 = 14. F10.5 was estimated at 2 SP after implementation (2026-12-08), raising the minimum from 51 SP. Start F11 shell and F14 components earlier against approved contracts; integrate as soon as their dependencies are ready. Estimates are aggressive, especially governance, graph and administration; do not treat them as time guarantees. Accessibility acceptance criteria and final security checks are unchanged.
 
 ## Full-target additions (17 SP)
 
@@ -39,7 +39,7 @@ Baseline sprint allocation: F1–F6 = 23; F7–F12 = 14; F13–F18 = 14. Estimat
 | E4 | Native/composite relationships, reconciliation, richer graph and validation | 6 | F8, F10, F13 |
 | | Total | 17 | |
 
-Full target 68 SP. The 17 SP is a provisional incremental allocation, including feature-specific verification; it replaces the previous sprint allocation, not an additional 17 SP on top of 68. PostgreSQL insert/update remain separate stretch items (3/5 SP). No external deletion or schema modification. The 90 SP capacity approximation assumes 30 working days; reserve unused capacity for review and defects rather than automatically scheduling extensions.
+Full target 70 SP. The 17 SP is a provisional incremental allocation, including feature-specific verification; it replaces the previous sprint allocation, not an additional 17 SP on top of 70. PostgreSQL insert/update remain separate stretch items (3/5 SP). No external deletion or schema modification. The 90 SP capacity approximation assumes 30 working days; reserve unused capacity for review and defects rather than automatically scheduling extensions.
 
 ## Build sequence and gates
 
@@ -75,8 +75,8 @@ Two users with different project memberships switch between at least two project
 | E11 | Linked-value navigation | 2 | E9, F11 |
 | E12 | Identity-scoped discovery, catalog/graph filtering and adversarial tests | 2 | E5, F8, F13 |
 | | Total | 15 | |
-Expanded target = 51 + 17 + 15 = 83 SP; 7 SP theoretical unallocated capacity. This adds 2 SP to the earlier 81 SP proposal for identity-scoped discovery; aggressive provisional estimate, reassess after spikes. E5/E6/E7/E12 must ship as one verified increment; no personal credentials enabled before all visibility controls pass. E8/E9/E11 may ship independently of S3; E10 requires E2. Prioritise personal identities and reference exploration over optional richer graph/policy UI where dependencies permit. Prepare independent extensions in parallel only after contract approval and without delaying fallback. Integrate after fallback gate and approval, freeze end of week five. If forecast exceeds capacity, retain 51 SP minimum and select coherent extensions. No security cuts. Native-first contracts and local Data Protection broker are refinements of F1/F4/F5/F11, not extra scope; design binding ownership and capability boundaries early without implementing deferred workflows. No OpenBao. See four new specifications.
+Expanded target = 53 + 17 + 15 = 85 SP; 5 SP theoretical unallocated capacity. This adds 2 SP to the earlier 81 SP proposal for identity-scoped discovery; aggressive provisional estimate, reassess after spikes. E5/E6/E7/E12 must ship as one verified increment; no personal credentials enabled before all visibility controls pass. E8/E9/E11 may ship independently of S3; E10 requires E2. Prioritise personal identities and reference exploration over optional richer graph/policy UI where dependencies permit. Prepare independent extensions in parallel only after contract approval and without delaying fallback. Integrate after fallback gate and approval, freeze end of week five. If forecast exceeds capacity, retain 51 SP minimum and select coherent extensions. No security cuts. Native-first contracts and local Data Protection broker are refinements of F1/F4/F5/F11, not extra scope; design binding ownership and capability boundaries early without implementing deferred workflows. No OpenBao. See four new specifications.
 
 
 ## Interoperability refinement (no additional SP)
-F1/F5 spike includes minimal selector/value exchange and equality tests; F10 persists validated manual mappings without requiring live lookup. E8 owns shared extraction/lookup capability and contract tests; E9/E10 implement native lookup, E11 renders linked navigation. Prototype cross-source lookups within the existing timebox, not as a prerequisite to fallback delivery. Re-estimate if evidence shows the existing allocation is insufficient. No new services or Grafana dependency; 51/68/83 SP targets unchanged.
+F1/F5 spike includes minimal selector/value exchange and equality tests; F10 persists validated manual mappings without requiring live lookup. E8 owns shared extraction/lookup capability and contract tests; E9/E10 implement native lookup, E11 renders linked navigation. Prototype cross-source lookups within the existing timebox, not as a prerequisite to fallback delivery. Re-estimate if evidence shows the existing allocation is insufficient. No new services or Grafana dependency; 53/70/85 SP targets unchanged.
