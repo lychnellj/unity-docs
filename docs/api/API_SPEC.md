@@ -64,7 +64,7 @@ Paths relative to base. M = mandatory, S = stretch, R = roadmap. Collection resp
 
 ## F10.5 browse and label workflow
 
-The reader source projection carries only the source ID, name, provider and safe browsing capabilities. It must include a source with a currently discoverable resource even when the caller's grant is resource-only. Keep management configuration scoped to source managers. The label-candidate route returns minimal label-onboarding metadata under explicit label authority. See [F10.5](../features/F10.5-BROWSE-AND-LABEL-ONBOARDING.md) for disclosure, pagination, revalidation and acceptance rules.
+The reader source projection carries only the source ID, name, provider and safe browsing capabilities. It must include a source with a currently discoverable resource even when the caller's grant is resource-only. Keep management configuration scoped to source managers. The label-candidate route returns minimal label-onboarding metadata under explicit label authority. Both lists verify sources within a bounded budget and add `complete` to the collection envelope; `false` means verification stopped early, and the continuation token, if any, resumes without skipping unverified sources (ADR 0011). See [F10.5](../features/F10.5-BROWSE-AND-LABEL-ONBOARDING.md) for disclosure, pagination, revalidation and acceptance rules.
 
 ## Initial DTO conventions
 

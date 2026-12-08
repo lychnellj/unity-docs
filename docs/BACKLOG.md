@@ -1,8 +1,8 @@
 # Unity — consolidated backlog
 
-**Delivery order:** docs/DELIVERY_PLAN.md is the controlling execution backlog (51 SP minimum + 17 SP original-target additions + 15 SP expanded-target additions). The historical 68 SP allocation below is retained for traceability, not execution order. Do not sum both backlogs.
+**Delivery order:** docs/DELIVERY_PLAN.md is the controlling execution backlog (53 SP minimum + 17 SP original-target additions + 15 SP expanded-target additions). The historical 68 SP allocation below is retained for traceability, not execution order. Do not sum both backlogs.
 
-Historical original-target baseline: 68 SP across six weeks; current expanded target is 83 SP with 7 SP theoretical reserve. Estimates are provisional and reflect agent-assisted development and human review. Reassess after week one. Assuming 30 working days at approximately 3 SP/day, 22 SP remains unallocated; this is a planning approximation, not measured velocity.
+Historical original-target baseline: 68 SP across six weeks; current expanded target is 85 SP with 5 SP theoretical reserve. Estimates are provisional and reflect agent-assisted development and human review. Reassess after week one. Assuming 30 working days at approximately 3 SP/day, 22 SP remains unallocated; this is a planning approximation, not measured velocity.
 
 ## Sprint 1
 
@@ -49,7 +49,7 @@ Historical original-target baseline: 68 SP across six weeks; current expanded ta
 - Administration UI depends on membership and grant APIs. Final integration tests run against the combined system; deployment and recovery verification precede the demonstration.
 - Main agent coordinates work packages under AGENTS.md; human approval of the integrated plan is required before mutations. Single ownership of shared contracts and migrations.
 
-## Stretch backlog (not included in 83 SP)
+## Stretch backlog (not included in 85 SP)
 
 | Feature | SP |
 |---|---:|
@@ -73,7 +73,7 @@ Prioritise PostgreSQL insertion and updates only after core security verificatio
 
 
 ## Current execution priorities
-DELIVERY_PLAN.md controls F1–F18 and E1–E12. Run [F10.5](features/F10.5-BROWSE-AND-LABEL-ONBOARDING.md) after F10 and before the live explorer and label UI. Its estimate is pending. Do not sum historical sprint tables with them. Native-first exploration and the local broker are included in fallback foundation tasks. Personal credential workflows and visibility controls, plus on-demand reference resolution, are 15 SP incremental work. Verify identity-scoped discovery before enabling personal identities; verify both endpoints before following references. Re-estimate after the two-day spike and week-one gate.
+DELIVERY_PLAN.md controls F1–F18 and E1–E12. Run [F10.5](features/F10.5-BROWSE-AND-LABEL-ONBOARDING.md) after F10 and before the live explorer and label UI. It is done and estimated at 2 SP (ADR 0011). Do not sum historical sprint tables with them. Native-first exploration and the local broker are included in fallback foundation tasks. Personal credential workflows and visibility controls, plus on-demand reference resolution, are 15 SP incremental work. Verify identity-scoped discovery before enabling personal identities; verify both endpoints before following references. Re-estimate after the two-day spike and week-one gate.
 
 
 ## Reference contract acceptance refinement
