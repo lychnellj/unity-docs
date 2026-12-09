@@ -87,6 +87,8 @@ The reader source projection carries only the source ID, name, provider and safe
 
 Initial defaults: 50 preview records, max 500, 2 MB response, 5/15/30s connection/preview/discovery timeouts, five concurrent operations per source, refresh default 15s/min 5s. Cancellation, rate limits and no overlapping polls. Set explicit bounded catalog/graph limits in ADR before implementation. Audit security changes and mutations, not every poll. Recheck access on every request.
 
+Every response, including the SPA and errors, carries a strict Content Security Policy (`'self'` only, no inline script or style, no `data:`, `frame-ancestors 'none'`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, a restrictive `Permissions-Policy` and same-origin opener and resource policies, plus HSTS outside loopback. `/api` responses are `no-store`, and the API refuses plain HTTP (F15).
+
 OpenAPI YAML is deferred until exact DTOs and routes are approved; generate and validate against implementation rather than publishing a misleading complete contract now.
 
 ## Project workspace boundary
