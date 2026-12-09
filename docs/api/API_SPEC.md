@@ -14,12 +14,14 @@ Paths relative to base. M = mandatory, S = stretch, R = roadmap. Collection resp
 | GET | /organisations | Accessible organisations | M |
 | POST | /organisations | Create organisation | M |
 | GET/PATCH/DELETE | /organisations/{orgId} | Read/update/delete organisation | M |
-| GET/POST | /organisations/{orgId}/members | List/add existing member | M |
+| GET/POST | /organisations/{orgId}/members | List members with usernames; add an existing account by user ID, or by exact username or email (`{user, role}`; one exact match or concealed 404; 30 lookups a minute per administrator) | M |
 | PATCH/DELETE | /organisations/{orgId}/members/{memberId} | Change/remove member | M |
 | GET/POST | /organisations/{orgId}/projects | List accessible/create project | M |
 | GET/PATCH | /projects/{projectId} | Read/update/archive project | M |
 | GET/POST | /projects/{projectId}/members | List/add existing organisation member | M |
 | PATCH/DELETE | /projects/{projectId}/members/{memberId} | Change/remove project member | M |
+| GET | /projects/{projectId}/administration | Caller's administration capabilities: roles, authorities, governance mode, grantable sources and permissions (F14) | M |
+| GET | /projects/{projectId}/administration/members | Paged member directory with usernames for organisation admins and grant or attribute managers; attributes only for attribute managers (F14) | M |
 | GET/PATCH | /projects/{projectId}/preferences/me | Own project preferences: `refreshSeconds` 0 (off) or 5–3600, `previewLimit` 1–500 | M |
 | GET/POST | /organisations/{orgId}/governance/policies | Organisation policy floor | M |
 | GET | /organisations/{orgId}/audit | Administrative audit only | M |
@@ -56,6 +58,7 @@ Paths relative to base. M = mandatory, S = stretch, R = roadmap. Collection resp
 | GET/POST | /projects/{projectId}/governance/policies | List/create policy version | M |
 | PUT | /projects/{projectId}/members/{memberId}/attributes | Manage attributes | M |
 | PUT | /projects/{projectId}/governance/mode | Change mode | M |
+| GET | /governance/policy | Fixed policy for signed-in users: classifications, groups, prefixes and limits (F14) | M |
 | GET | /projects/{projectId}/audit | Filtered audit | M |
 | GET/PUT | /users/me/preferences | Own account preferences: `lastProjectId`, re-checked for visibility on read; `null` when the project is no longer visible or is archived | M |
 | POST | /resources/{id}/records | Insert record | S |

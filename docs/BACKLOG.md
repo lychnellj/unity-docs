@@ -35,7 +35,7 @@ Historical original-target baseline: 68 SP across six weeks; current expanded ta
 | ID | Task | SP |
 |---|---|---:|
 | S3-01 | Interactive graph and relationship editing (implemented as F13, ADR 0013) | 3 |
-| S3-02 | Membership, permission and governance administration UI | 3 |
+| S3-02 | Membership, permission and governance administration UI (delivered as F14; authority delegation and policy configuration stay in E3/E9) | 3 |
 | S3-03 | End-to-end security and isolation verification | 5 |
 | S3-04 | Accessibility and usability | 2 |
 | S3-05 | Deployment, recovery and documentation | 2 |
