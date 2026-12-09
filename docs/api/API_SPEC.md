@@ -46,7 +46,7 @@ Paths relative to base. M = mandatory, S = stretch, R = roadmap. Collection resp
 | PATCH/DELETE | /tags/{id} | Edit/remove tag | M |
 | PUT/DELETE | /resources/{id}/tags/{tagId} | Assign/remove tag | M |
 | GET | /resources/{id}/relationships | Visible relationships | M |
-| GET | /resources/{id}/graph | Bounded graph | M |
+| GET | /resources/{id}/graph | Bounded graph: `?depth=1\|2`, at most 50 nodes and 100 edges, rate limited per user (F13, ADR 0013) | M |
 | POST | /projects/{projectId}/relationships | Create manual relationship | M |
 | PATCH/DELETE | /relationships/{id} | Edit/remove manual relationship | M |
 | POST | /relationships/{id}/validate | Structural validation | M |
