@@ -1,6 +1,6 @@
 # F13 — Basic interactive graph and manual editing
 
-Status: implemented on branch `feat/f13-relationship-graph`, awaiting review. Code repository: `src/Unity.Api/Providers/GraphEndpoints.cs`, `web/src/explorer/` and ADR 0013.
+Status: implemented on branch `feat/f13-relationship-graph` (CI run #18 passed the full foundation suite, including the new graph tests), awaiting review. Code repository: `src/Unity.Api/Providers/GraphEndpoints.cs`, `web/src/explorer/` and ADR 0013.
 
 ## Scope delivered
 
