@@ -5,7 +5,7 @@ Status: implemented and verified on 2026-12-08 (ADR 0012 in the code repository;
 ## Scope delivered
 
 - **Sign-in.** Cookie session plus the antiforgery header. There is no registration link, per ADR 0003. An expired session returns to sign-in and drops all cached data.
-- **Workspace switcher.** An organisation and project picker in the header. The last project is restored through `GET`/`PUT /api/v1/users/me/preferences`, which re-checks visibility on every read.
+- **Workspace switcher.** On first sign-in, a single splash card asks for an organisation and then a project. The header picker appears only once a project is open, for moving away from it. The last project is restored through `GET`/`PUT /api/v1/users/me/preferences`, which re-checks visibility on every read.
 - **Project dashboard.** The project role, the number of sources the user can browse, the preview settings, and source cards from the verified reader projection (F10.5).
 - **Explorer.** Browsing goes project → source → resources (paged) → resource → fields → records or documents preview. Concealed and missing targets share one "not found or not available" state. When a list reports `complete: false`, a generic notice appears.
 - **Polling.** Only the open preview is polled. Refresh can be Off/5/15/30/60 s and the limit 25–500; both come from project preferences, and `refreshSeconds: 0` means Off. Polls never overlap and pause while the tab is hidden. Polling stops after an error, and "Refresh now" retries. A project switch cancels and drops the previous project's queries and previews.

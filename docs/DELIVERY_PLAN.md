@@ -18,7 +18,7 @@ Status: fallback-first sequencing for 53/70/85 SP delivery targets. One codebase
 | F10 | Manual relationships, simple field mapping and existence checks | 1 | F8 |
 | F10.5 | [Reader source navigation and governed label onboarding](features/F10.5-BROWSE-AND-LABEL-ONBOARDING.md), with API regression gate. Done; ADR 0011 | 2 | F7–F10 |
 | F11 | [Workspace switcher, dashboard, explorer and polling](features/F11-WORKSPACE-EXPLORER.md), with JetBrains Mono as the default UI font. Verify project-to-preview browsing without search. Done; ADR 0012 | 5 | F2–F5, F10.5 |
-| F12 | Provider integration verification, including F10.5 browse/search parity and governed onboarding | 2 | F7–F11, F10.5 |
+| F12 | [Provider integration verification](features/F12-PROVIDER-VERIFICATION.md), including F10.5 browse/search parity and governed onboarding. Done; shared contract suite | 2 | F7–F11, F10.5 |
 | F13 | Basic interactive graph and manual editing | 2 | F10 |
 | F14 | Membership, grants and basic label administration UI. Verify candidate-to-label workflow | 2 | F3, F9, F10.5 |
 | F15 | End-to-end security and isolation verification, including browser browse and label workflows | 5 | F6–F14, F10.5 |
