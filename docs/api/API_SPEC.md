@@ -20,7 +20,7 @@ Paths relative to base. M = mandatory, S = stretch, R = roadmap. Collection resp
 | GET/PATCH | /projects/{projectId} | Read/update/archive project | M |
 | GET/POST | /projects/{projectId}/members | List/add existing organisation member | M |
 | PATCH/DELETE | /projects/{projectId}/members/{memberId} | Change/remove project member | M |
-| GET | /projects/{projectId}/administration | Caller's administration capabilities: roles, authorities, governance mode, grantable sources and permissions (F14) | M |
+| GET | /projects/{projectId}/administration | Caller's administration capabilities: roles, authorities, governance mode, grantable sources and permissions (F14); the deployment's allow-listed source endpoints, for ManageSources holders only | M |
 | GET | /projects/{projectId}/administration/members | Paged member directory with usernames for organisation admins and grant or attribute managers; attributes only for attribute managers (F14) | M |
 | GET/PATCH | /projects/{projectId}/preferences/me | Own project preferences: `refreshSeconds` 0 (off) or 5–3600, `previewLimit` 1–500 | M |
 | GET/POST | /organisations/{orgId}/governance/policies | Organisation policy floor | M |
