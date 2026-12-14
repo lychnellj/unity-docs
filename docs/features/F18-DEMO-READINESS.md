@@ -1,6 +1,6 @@
 # F18 — Bug fixes, demonstration and contingency
 
-Status: implemented and verified locally on 2026-12-14 (results below). CI has not run on these branches at the time of writing. Code repository branches, merged in this order:
+Status: done. Verified locally on 2026-12-14 (results below); CI passed on every branch and all four are merged into `main`, in this order:
 1. `feat/catalog-search-and-tags`
 2. `feat/dark-mode`
 3. `feat/automatic-relationships`
@@ -39,6 +39,15 @@ Added by the developer during F18 planning, approved as scope:
 | The truncated sidebar search placeholder and a near-black graph canvas in dark mode | Shorter placeholder; canvas colour from the theme |
 | `GET /resources/{id}/tags` and the new suggestion routes were missing from the cross-tenant concealment probes | Added; 60 routes are probed |
 | The README's verification steps assumed the browser test dependencies were installed; a fresh clone has none | `npm ci` and the Chromium install added to the README, as CI already does |
+
+Found by CI. The runners are slower than a laptop, so timing faults that never appear locally show up there. Each one was reproduced locally first, by capping the app at half or a quarter of a CPU or by firing simultaneous requests, before it was fixed:
+
+| Defect | Fix |
+|---|---|
+| One resource page sends several requests that use the source at once: fields, tags, the graph, suggestions and the preview. Each source allows five operations at a time and refused the sixth at once, so on CI the preview failed with "Provider operation limit reached". Locally, 8 simultaneous previews gave 3 refusals | An operation waits up to two seconds for a free slot before it is refused. The limit of five is unchanged, and optional reads such as suggestions never wait and leave two slots free (ADR 0005). Now 20 of 20 simultaneous previews succeed |
+| The graph ignored React Flow's node size reports. Each rebuilt node list therefore arrived unmeasured, and React Flow hid the nodes for 15–30 ms. A focused node lost keyboard focus, so Enter selected nothing (5 of 15 attempts locally) | Measured sizes are kept and passed back; 0 of 15 attempts failed afterwards |
+| The theme and the last project share one row and are saved in a serializable transaction. Two saves at once (a page change and a theme choice, or two tabs) made one fail with 409; locally, up to 19 of 20 simultaneous saves failed | A person's own preferences are last-write-wins, so a conflict is retried up to three times; 20 of 20 succeed |
+| Failed CI runs kept only the log, so a browser failure showed no page | CI uploads Playwright's screenshots, page snapshots and traces when the browser tests fail |
 
 ## Acceptance tests
 
