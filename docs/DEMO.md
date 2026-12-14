@@ -80,7 +80,7 @@ Say: Unity is self-hosted and starts with one Compose command. Production is HTT
 
 - Sign in at https://localhost:8443 as `projectadmin` (password `projectadmin`).
 - Pick **Playground** in the **Project** switcher at the top.
-- Say: a project is an isolated workspace. This one holds a small web shop in three databases: orders in PostgreSQL, support in MongoDB and billing in SQL Server.
+- Say: a project is an isolated workspace. This one holds a small web shop in three databases and a bucket: orders in PostgreSQL, support in MongoDB, billing in SQL Server and documents in S3-compatible storage.
 
 ### 3. A PostgreSQL table, its preview and its foreign keys (2 min)
 
@@ -101,6 +101,7 @@ Say: Unity is self-hosted and starts with one Compose command. Production is HTT
 - Scroll to **Suggested relationships**. Say: MongoDB declares no references, so Unity suggests them from field names and types (`order_id` names `orders` and has the type of its key). It says why, and that values are not compared. Nothing is stored until a person accepts.
 - **Accept** `support_tickets.order_id → orders.id`. It becomes an ordinary manual relationship from MongoDB to PostgreSQL.
 - **Open graph**: the accepted link is solid, the remaining suggestions are dashed.
+- Optional, if time allows: expand **Playground documents**, open **shop-documents**, then **receipts** and **1001.txt**. Say: object storage is browsed folder by folder, with keys exactly as stored; a text object shows its first 4 KB as text, and nothing is downloaded.
 
 ### 6. Search and tags (1.5 min)
 
@@ -118,7 +119,7 @@ Say: Unity is self-hosted and starts with one Compose command. Production is HTT
 
 - Open the settings menu (cog, bottom left) with the keyboard, choose **Dark** with the arrow keys and press Escape. Say: the choice follows the account, and both themes pass the same automated WCAG 2.2 AA scans.
 - Back in the terminal, show the recovery test's result: install, backup, destroy, restore, rotation and the wrong-certificate case all passed.
-- Close: what is done (53 SP minimum, SQL Server from E1, and native keys and suggestions from E4) and what is not (S3/MinIO, configurable policies, value-based validation).
+- Close: what is done (53 SP minimum, SQL Server and S3-compatible storage from E1 and E2, and native keys and suggestions from E4) and what is not (AWS S3 by host name, configurable policies, value-based validation).
 
 ## Contingency
 
