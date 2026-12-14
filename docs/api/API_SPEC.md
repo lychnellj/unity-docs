@@ -46,12 +46,15 @@ Paths relative to base. M = mandatory, S = stretch, R = roadmap. Collection resp
 | GET | /projects/{projectId}/catalog/search | Filtered search | M |
 | GET/POST | /projects/{projectId}/tags | List/create tags | M |
 | PATCH/DELETE | /tags/{id} | Edit/remove tag | M |
+| GET | /resources/{id}/tags | Tags on one resource, with whether the caller may assign and create tags (F18) | M |
 | PUT/DELETE | /resources/{id}/tags/{tagId} | Assign/remove tag | M |
 | GET | /resources/{id}/relationships | Visible relationships | M |
 | GET | /resources/{id}/graph | Bounded graph: `?depth=1\|2`, at most 50 nodes and 100 edges, rate limited per user (F13, ADR 0013) | M |
 | POST | /projects/{projectId}/relationships | Create manual relationship | M |
 | PATCH/DELETE | /relationships/{id} | Edit/remove manual relationship | M |
-| POST | /relationships/{id}/validate | Structural validation | M |
+| POST | /relationships/{id}/validate | Structural validation (manual links only; native links answer 409) | M |
+| GET | /resources/{id}/relationship-suggestions | Name-and-type relationship suggestions, never stored (F18, ADR 0020) | E4 |
+| POST | /projects/{projectId}/relationship-suggestions/dismissals | Dismiss one suggestion for the project | E4 |
 | GET/PATCH | /resources/{id}/governance | Read/edit descriptive governance metadata | M |
 | GET | /projects/{projectId}/governance/label-candidates | Bounded candidate list for authorised label managers | M |
 | PUT | /resources/{id}/security-label | Assign label | M |
@@ -60,6 +63,7 @@ Paths relative to base. M = mandatory, S = stretch, R = roadmap. Collection resp
 | PUT | /projects/{projectId}/governance/mode | Change mode | M |
 | GET | /governance/policy | Fixed policy for signed-in users: classifications, groups, prefixes and limits (F14) | M |
 | GET | /projects/{projectId}/audit | Filtered audit | M |
+| GET/PUT | /users/me/appearance | Own colour theme: `system`, `light` or `dark` (F18, ADR 0021) | S |
 | GET/PUT | /users/me/preferences | Own account preferences: `lastProjectId`, re-checked for visibility on read; `null` when the project is no longer visible or is archived | M |
 | POST | /resources/{id}/records | Insert record | S |
 | PATCH | /resources/{id}/records/{recordId} | Update record | S |
@@ -76,7 +80,7 @@ The reader source projection carries only the source ID, name, provider and safe
 - Grant create: `{projectMemberId,role,permission}` exactly one subject; scope from route, never trust body tenant/source IDs. Response includes grant ID, scope, subject, permission, grantor and timestamp. Duplicate grant 409. Expiry stretch. Effective permission response distinguishes granted permissions from currently supported operations; no information about concealed resources.
 - Resource descriptor: `{id,sourceId,parentId,name,kind,capabilities,attributes}`; fields include ID, path, common/native type, nullable/key/inferred flags. Filter provider attributes for sensitivity.
 - Preview: `?limit=50&continuationToken=...`; capability-specific payload (relational columns/rows, native documents, or object entries) with resourceId, retrievedAt and pagination metadata. Preserve native type semantics; opaque expiring tokens bound to user, project, resource, query and current authorisation. No persistent preview cache; Cache-Control: no-store. Object previews separately bounded by capability; no generic object download.
-- Search: `?q=...&limit=...&continuationToken=...`; permission-filter before counts/pagination. Graph: bounded depth/node/edge limits; return only authorised nodes and edges. Relationship create: `{sourceResourceId,targetResourceId,kind,cardinality,description,fieldMappings:[{sourceFieldId,targetFieldId,position}]}`; server controls origin and status. Native links immutable.
+- Search: `?q=...&limit=...&continuationToken=...`; permission-filter before counts/pagination. Graph: bounded depth/node/edge limits; return only authorised nodes and edges. Relationship create: `{sourceResourceId,targetResourceId,kind,cardinality,description,fieldMappings:[{sourceFieldId,targetFieldId,position}]}`; server controls origin and status. Native links immutable. Relationship items: `{id,sourceResourceId,targetResourceId,origin:"manual"|"native",kind,cardinality,description,status,createdBy,createdAt,updatedAt,fieldMappings,columns:[{source,target}]}`; native status is `valid` or `stale`. Cardinality also accepts `ManyToOne`, the natural reading of a foreign key from the referencing table (F18). PostgreSQL refresh records validated foreign keys as native `ForeignKey`/`ManyToOne` links, composite and self-referencing ones included (ADR 0020). Suggestions (implemented, F18): GET `/resources/{id}/relationship-suggestions` returns `{items:[{sourceResourceId,sourceFieldId,sourceField,targetResourceId,targetFieldId,targetField,kind,cardinality,reason}],resources}`, computed on request and never stored; accepting uses relationship create. POST `/projects/{id}/relationship-suggestions/dismissals` `{sourceResourceId,sourceFieldId,targetResourceId,targetFieldId}` returns 204 and is idempotent.
 - Tags: `{name,description}`; governance metadata: `{title,description,owner,originator,language,retentionUntil}`; label: `{policyIdentifier,policyVersion,classification,categories}`. Policy and subject attribute DTOs use allowlisted schema, version and concurrency checks; never accept arbitrary executable policy. Governance changes audited.
 - PATCH uses explicitly allowed fields, rejects unknown/immutable fields; distinguish omitted from null. Use concurrency tokens/If-Match for sensitive configuration and policy updates. Never bind persistence entities directly.
 - Stretch writes: PostgreSQL only initially, `{values}` insert and `{changes}` update, stable opaque record identifier, required concurrency precondition for update, validated writable fields, parameterised commands and transaction. Separate write credential and explicit source opt-in; no bulk writes. Do not expose routes until verified. No automatic mutation retries; document uncertain outcomes.

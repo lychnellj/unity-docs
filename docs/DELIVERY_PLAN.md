@@ -24,7 +24,7 @@ Status: fallback-first sequencing for 53/70/85 SP delivery targets. One codebase
 | F15 | [End-to-end security and isolation verification, including browser browse and label workflows](features/F15-SECURITY-VERIFICATION.md). Done; ADR 0015 | 5 | F6–F14, F10.5 |
 | F16 | [Accessibility and usability](features/F16-ACCESSIBILITY.md): WCAG 2.2 AA, automated scan and keyboard checks in CI. Done; ADR 0018 | 1 | F11, F13, F14 |
 | F17 | [Deployment, recovery and documentation](features/F17-DEPLOYMENT-AND-RECOVERY.md): production Compose, backup and restore, recovery test in CI, operations guide. Done; ADR 0019 | 2 | F15 |
-| F18 | Bug fixes, demo and contingency | 2 | F15–F17 |
+| F18 | [Bug fixes, demo and contingency](features/F18-DEMO-READINESS.md): catalog search and tag UI gaps closed, light and dark themes, a linked playground web shop, the [demonstration script](DEMO.md) with contingency, a demo rehearsal test and a clean-install rehearsal. Done; ADR 0021. With approval it also delivered part of E4 (ADR 0020) | 2 | F15–F17 |
 | | Total | 53 | |
 
 Sprint allocation: F1–F6 = 23; F7–F12 including F10.5 = 16; F13–F18 = 14. F10.5 was estimated at 2 SP after implementation (2026-12-08), raising the minimum from 51 SP. Start F11 shell and F14 components earlier against approved contracts; integrate as soon as their dependencies are ready. Estimates are aggressive, especially governance, graph and administration; do not treat them as time guarantees. Accessibility acceptance criteria and final security checks are unchanged.
@@ -36,7 +36,7 @@ Sprint allocation: F1–F6 = 23; F7–F12 including F10.5 = 16; F13–F18 = 14. 
 | E1 | SQL Server | 3 | F5, F12 |
 | E2 | S3/MinIO | 3 | F5, F12 |
 | E3 | Configurable policy versions, categories and administration | 5 | F3, F9, F14 |
-| E4 | Native/composite relationships, reconciliation, richer graph and validation | 6 | F8, F10, F13 |
+| E4 | Native/composite relationships, reconciliation, richer graph and validation. Partly done in F18 (ADR 0020): PostgreSQL foreign keys, composite and self-referencing, as read-only native links with stale marking; name-and-type suggestions with accept and dismiss; suggestions in the graph. Open: SQL Server keys (needs E1), value-based validation (E8/E9), administrator reconciliation of stale links | 6 | F8, F10, F13 |
 | | Total | 17 | |
 
 Full target 70 SP. The 17 SP is a provisional incremental allocation, including feature-specific verification; it replaces the previous sprint allocation, not an additional 17 SP on top of 70. PostgreSQL insert/update remain separate stretch items (3/5 SP). No external deletion or schema modification. The 90 SP capacity approximation assumes 30 working days; reserve unused capacity for review and defects rather than automatically scheduling extensions.
