@@ -22,8 +22,8 @@ Status: fallback-first sequencing for 53/70/85 SP delivery targets. One codebase
 | F13 | [Basic interactive graph and manual editing](features/F13-RELATIONSHIP-GRAPH.md). Done; ADR 0013 | 2 | F10 |
 | F14 | [Membership, grants and basic label administration UI. Verify candidate-to-label workflow](features/F14-ADMINISTRATION.md). Done; ADR 0014 | 2 | F3, F9, F10.5 |
 | F15 | [End-to-end security and isolation verification, including browser browse and label workflows](features/F15-SECURITY-VERIFICATION.md). Done; ADR 0015 | 5 | F6–F14, F10.5 |
-| F16 | Accessibility and usability | 1 | F11, F13, F14 |
-| F17 | Deployment, recovery and documentation | 2 | F15 |
+| F16 | [Accessibility and usability](features/F16-ACCESSIBILITY.md): WCAG 2.2 AA, automated scan and keyboard checks in CI. Done; ADR 0018 | 1 | F11, F13, F14 |
+| F17 | [Deployment, recovery and documentation](features/F17-DEPLOYMENT-AND-RECOVERY.md): production Compose, backup and restore, recovery test in CI, operations guide. Done; ADR 0019 | 2 | F15 |
 | F18 | Bug fixes, demo and contingency | 2 | F15–F17 |
 | | Total | 53 | |
 

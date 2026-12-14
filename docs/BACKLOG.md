@@ -37,8 +37,8 @@ Historical original-target baseline: 68 SP across six weeks; current expanded ta
 | S3-01 | Interactive graph and relationship editing (implemented as F13, ADR 0013) | 3 |
 | S3-02 | Membership, permission and governance administration UI (delivered as F14; authority delegation and policy configuration stay in E3/E9) | 3 |
 | S3-03 | End-to-end security and isolation verification (delivered as F15; traceability matrix in features/F15-SECURITY-VERIFICATION.md) | 5 |
-| S3-04 | Accessibility and usability | 2 |
-| S3-05 | Deployment, recovery and documentation | 2 |
+| S3-04 | Accessibility and usability (delivered as F16; audit and tests in features/F16-ACCESSIBILITY.md) | 2 |
+| S3-05 | Deployment, recovery and documentation (delivered as F17; recovery test and scope in features/F17-DEPLOYMENT-AND-RECOVERY.md) | 2 |
 | S3-06 | Bug fixes, demonstration and contingency | 5 |
 | — | Total | 20 |
 
