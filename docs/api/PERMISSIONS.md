@@ -43,7 +43,10 @@ All paths relative to /api/v1; authenticated unless login; all project/resource 
 | tags create/update/delete | Tag.Write within affected scope; shared tag changes require authority over every affected assignment or scoped admin | Yes |
 | resource tag PUT/DELETE | Resource.Discover + Tag.Write | Yes |
 | relationships/graph GET | Resource.Discover on both endpoints and edge policy | No |
-| relationships create/update/delete/validate | Relationship.Write on both endpoints; governance; native immutable | Changes |
+| relationships create/update/delete/validate | Relationship.Write on both endpoints; governance; native immutable (409 to a writer, 404 to others) | Changes |
+| relationship-suggestions GET | Resource.Discover on the resource (else 404); Relationship.Write on both ends for any suggestion to appear, plus Data.Read on MongoDB collections, whose field names come from documents. Otherwise an empty list | No |
+| relationship-suggestion dismissal POST | Relationship.Write on both endpoints | Yes |
+| catalog refresh (native foreign keys) | As discover POST; keys are recorded only between tables the source's read identity can see | Part of `source.discovered` |
 | governance GET | Resource.Discover plus applicable metadata policy | No |
 | governance PATCH | Metadata.Write plus governance policy | Yes |
 | label-candidates GET | Active project membership, explicit scoped label authority and verified current native identity and visibility. Minimal management projection | No routine read audit |

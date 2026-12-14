@@ -25,7 +25,7 @@ Historical original-target baseline: 68 SP across six weeks; current expanded ta
 | S2-03 | S3/MinIO integration | 3 |
 | S2-04 | Catalog, field discovery, reconciliation and search | 3 |
 | S2-05 | Tags, provenance and governance metadata | 2 |
-| S2-06 | Relationship model, native keys and validation API | 3 |
+| S2-06 | Relationship model, native keys and validation API (manual model in F10; PostgreSQL native keys in F18, ADR 0020) | 3 |
 | S2-07 | Project switcher, dashboard, explorer and polling (done as F11, ADR 0012) | 5 |
 | S2-08 | Provider integration verification | 2 |
 | — | Total | 24 |
@@ -39,7 +39,7 @@ Historical original-target baseline: 68 SP across six weeks; current expanded ta
 | S3-03 | End-to-end security and isolation verification (delivered as F15; traceability matrix in features/F15-SECURITY-VERIFICATION.md) | 5 |
 | S3-04 | Accessibility and usability (delivered as F16; audit and tests in features/F16-ACCESSIBILITY.md) | 2 |
 | S3-05 | Deployment, recovery and documentation (delivered as F17; recovery test and scope in features/F17-DEPLOYMENT-AND-RECOVERY.md) | 2 |
-| S3-06 | Bug fixes, demonstration and contingency | 5 |
+| S3-06 | Bug fixes, demonstration and contingency (delivered as F18; script in DEMO.md, scope in features/F18-DEMO-READINESS.md) | 5 |
 | — | Total | 20 |
 
 ## Dependencies and delegation
