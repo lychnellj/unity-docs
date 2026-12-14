@@ -20,12 +20,12 @@ Historical original-target baseline: 68 SP across six weeks; current expanded ta
 
 | ID | Task | SP |
 |---|---|---:|
-| S2-01 | SQL Server integration | 3 |
+| S2-01 | SQL Server integration (done as E1, ADR 0022) | 3 |
 | S2-02 | MongoDB integration | 3 |
 | S2-03 | S3/MinIO integration | 3 |
 | S2-04 | Catalog, field discovery, reconciliation and search | 3 |
 | S2-05 | Tags, provenance and governance metadata | 2 |
-| S2-06 | Relationship model, native keys and validation API (manual model in F10; PostgreSQL native keys in F18, ADR 0020) | 3 |
+| S2-06 | Relationship model, native keys and validation API (manual model in F10; PostgreSQL native keys in F18, ADR 0020; SQL Server native keys in E1, ADR 0022) | 3 |
 | S2-07 | Project switcher, dashboard, explorer and polling (done as F11, ADR 0012) | 5 |
 | S2-08 | Provider integration verification | 2 |
 | — | Total | 24 |

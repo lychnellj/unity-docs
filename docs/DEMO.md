@@ -80,7 +80,7 @@ Say: Unity is self-hosted and starts with one Compose command. Production is HTT
 
 - Sign in at https://localhost:8443 as `projectadmin` (password `projectadmin`).
 - Pick **Playground** in the **Project** switcher at the top.
-- Say: a project is an isolated workspace. This one holds a small web shop in two databases: orders in PostgreSQL, support in MongoDB.
+- Say: a project is an isolated workspace. This one holds a small web shop in three databases: orders in PostgreSQL, support in MongoDB and billing in SQL Server.
 
 ### 3. A PostgreSQL table, its preview and its foreign keys (2 min)
 
@@ -118,7 +118,7 @@ Say: Unity is self-hosted and starts with one Compose command. Production is HTT
 
 - Open the settings menu (cog, bottom left) with the keyboard, choose **Dark** with the arrow keys and press Escape. Say: the choice follows the account, and both themes pass the same automated WCAG 2.2 AA scans.
 - Back in the terminal, show the recovery test's result: install, backup, destroy, restore, rotation and the wrong-certificate case all passed.
-- Close: what is done (53 SP minimum plus native keys and suggestions from E4) and what is not (SQL Server, S3/MinIO, configurable policies, value-based validation).
+- Close: what is done (53 SP minimum, SQL Server from E1, and native keys and suggestions from E4) and what is not (S3/MinIO, configurable policies, value-based validation).
 
 ## Contingency
 
