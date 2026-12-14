@@ -34,7 +34,7 @@ Sprint allocation: F1–F6 = 23; F7–F12 including F10.5 = 16; F13–F18 = 14. 
 | ID | Addition | SP | Prerequisite |
 |---|---|---:|---|
 | E1 | [SQL Server](features/E1-SQL-SERVER.md): discovery, typed previews, search, relationships and native foreign keys through the shared relational endpoints, pinned TLS, a SELECT-only login, and a fixture and playground database. Done; ADR 0022 | 3 | F5, F12 |
-| E2 | S3/MinIO | 3 | F5, F12 |
+| E2 | [S3/MinIO](features/E2-S3-OBJECT-STORAGE.md): buckets as resources, an object browser with folders, paging, object details and bounded text previews, a list-and-read key, TLS with a configured CA, and a fixture and playground bucket. Done; ADR 0023. AWS S3 by host name deferred | 3 | F5, F12 |
 | E3 | Configurable policy versions, categories and administration | 5 | F3, F9, F14 |
 | E4 | Native/composite relationships, reconciliation, richer graph and validation. Partly done in F18 (ADR 0020): PostgreSQL foreign keys, composite and self-referencing, as read-only native links with stale marking; name-and-type suggestions with accept and dismiss; suggestions in the graph. SQL Server foreign keys added with E1 (ADR 0022). Open: value-based validation (E8/E9), administrator reconciliation of stale links | 6 | F8, F10, F13 |
 | | Total | 17 | |

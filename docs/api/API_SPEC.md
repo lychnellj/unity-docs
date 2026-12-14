@@ -41,6 +41,8 @@ Paths relative to base. M = mandatory, S = stretch, R = roadmap. Collection resp
 | GET | /resources/{id}/fields | Field descriptors | M |
 | GET | /resources/{id}/records | Bounded relational preview | M |
 | GET | /resources/{id}/documents | Bounded document preview | M |
+| GET | /resources/{id}/objects | Folders and objects under a prefix in a bucket (`?prefix=&limit=&continuationToken=`) | M |
+| GET | /resources/{id}/objects/detail | One object's properties, metadata and at most 4 KiB of text (`?key=`) | M |
 | GET | /resources/{id}/objects | Bounded object listing | E2 |
 | GET | /resources/{id}/content-preview | Bounded object content | E2 |
 | GET | /projects/{projectId}/catalog/search | Filtered search | M |
@@ -76,7 +78,7 @@ The reader source projection carries only the source ID, name, provider and safe
 ## Initial DTO conventions
 
 - Login: `{email,password}` or `{userName,password}`; response safe user summary, cookie set. Accounts are provisioned by an operator CLI; there is no public registration endpoint (ADR 0003).
-- Source create: `{name,provider,configuration,credentials}`; `provider` is `postgresql`, `sqlserver` or `mongodb` (`GET /providers` lists each with its capabilities); provider-specific allowlisted typed configuration, no raw connection strings. Response `{id,name,provider,capabilities,status}`; credentials write-only. Source PATCH excludes credentials. Connection test returns safe status and duration.
+- Source create: `{name,provider,configuration,credentials}`; `provider` is `postgresql`, `sqlserver`, `mongodb` or `s3` (`GET /providers` lists each with its capabilities; for `s3`, `database` is the signing region and the credentials are the access key pair); provider-specific allowlisted typed configuration, no raw connection strings. Response `{id,name,provider,capabilities,status}`; credentials write-only. Source PATCH excludes credentials. Connection test returns safe status and duration.
 - Grant create: `{projectMemberId,role,permission}` exactly one subject; scope from route, never trust body tenant/source IDs. Response includes grant ID, scope, subject, permission, grantor and timestamp. Duplicate grant 409. Expiry stretch. Effective permission response distinguishes granted permissions from currently supported operations; no information about concealed resources.
 - Resource descriptor: `{id,sourceId,parentId,name,kind,capabilities,attributes}`; fields include ID, path, common/native type, nullable/key/inferred flags. Filter provider attributes for sensitivity.
 - Preview: `?limit=50&continuationToken=...`; capability-specific payload (relational columns/rows, native documents, or object entries) with resourceId, retrievedAt and pagination metadata. Preserve native type semantics; opaque expiring tokens bound to user, project, resource, query and current authorisation. No persistent preview cache; Cache-Control: no-store. Object previews separately bounded by capability; no generic object download.
