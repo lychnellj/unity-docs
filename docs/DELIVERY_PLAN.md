@@ -69,10 +69,10 @@ Two users with different project memberships switch between at least two project
 | E5 | Personal credential bindings and ownership | 2 | F4 |
 | E6 | Explicit selection policy and management UI | 2 | E5, F14 |
 | E7 | Credential isolation, rotation and revocation tests | 2 | E5, E6 |
-| E8 | Reference resolver capability and safe execution | 2 | F10, F12 |
-| E9 | PostgreSQL/MongoDB exact lookup | 2 | E8 |
-| E10 | S3 exact object-key lookup | 1 | E2, E8 |
-| E11 | Linked-value navigation | 2 | E9, F11 |
+| E8 | Reference resolver capability and safe execution. Done; ADR 0024 | 2 | F10, F12 |
+| E9 | PostgreSQL/MongoDB exact lookup. Done; ADR 0024. SQL Server as a lookup target and S3 as a source deferred | 2 | E8 |
+| E10 | S3 exact object-key lookup. Done; ADR 0024 | 1 | E2, E8 |
+| E11 | Linked-value navigation: a Follow button on preview rows and documents. Done; ADR 0024 | 2 | E9, F11 |
 | E12 | Identity-scoped discovery, catalog/graph filtering and adversarial tests | 2 | E5, F8, F13 |
 | | Total | 15 | |
 Expanded target = 53 + 17 + 15 = 85 SP; 5 SP theoretical unallocated capacity. This adds 2 SP to the earlier 81 SP proposal for identity-scoped discovery; aggressive provisional estimate, reassess after spikes. E5/E6/E7/E12 must ship as one verified increment; no personal credentials enabled before all visibility controls pass. E8/E9/E11 may ship independently of S3; E10 requires E2. Prioritise personal identities and reference exploration over optional richer graph/policy UI where dependencies permit. Prepare independent extensions in parallel only after contract approval and without delaying fallback. Integrate after fallback gate and approval, freeze end of week five. If forecast exceeds capacity, retain 51 SP minimum and select coherent extensions. No security cuts. Native-first contracts and local Data Protection broker are refinements of F1/F4/F5/F11, not extra scope; design binding ownership and capability boundaries early without implementing deferred workflows. No OpenBao. See four new specifications.

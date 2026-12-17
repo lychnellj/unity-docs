@@ -1,5 +1,5 @@
 # Cross-source relationship resolution
-Status: expanded-target feature; fallback stores manual resource/field definitions only.
+Status: implemented as E8–E11 (ADR 0024 in the code repository): PostgreSQL, SQL Server and MongoDB items can be followed from; PostgreSQL, MongoDB and S3 are lookup targets. SQL Server as a target, S3 as a source, composite mappings and value-based validation remain deferred. The fallback still stores manual resource/field definitions only.
 
 Persist project-scoped relationship definitions with source resource/field selector, target resource/selector, origin, cardinality, status and explicit exact-match strategy. Target selector may be relational column, document field or object key within registered bucket/prefix. Use internal IDs and provider-owned structured paths. No arbitrary expressions, URL fetches, joins, implicit casts or automatic inference. Name-and-type suggestions (ADR 0020, F18) only propose a definition; nothing is stored until a person with Relationship.Write on both ends accepts it as an ordinary manual definition. Native PostgreSQL foreign keys are recorded as read-only definitions from the source catalog. Composite mappings for graph may exist independently; initial instance resolution single-field only. No persistent instance edges or copied datasets.
 
