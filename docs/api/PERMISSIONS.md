@@ -44,6 +44,8 @@ All paths relative to /api/v1; authenticated unless login; all project/resource 
 | resource tag PUT/DELETE | Resource.Discover + Tag.Write | Yes |
 | relationships/graph GET | Resource.Discover on both endpoints and edge policy | No |
 | relationships create/update/delete/validate | Relationship.Write on both endpoints; governance; native immutable (409 to a writer, 404 to others) | Changes |
+| credentials/me (GET, PUT, DELETE, test), credential-selection/me | A member of the project; the policy must allow personal credentials; an administrator-disabled binding cannot be replaced, removed or enabled by its owner. A credential grants no Unity access and Unity grants give no native access; outsiders get the same 404 | Yes (`credential.personalSet`, `personalRemoved`, `selectionChanged`), never a secret |
+| credential-policy PUT, credentials GET, credentials/{id}/disable and enable | ManageSources authority in the project; metadata only, never a secret | Yes (`credential.policyChanged`, `personalDisabled`, `personalEnabled`) |
 | relationship-suggestions GET | Resource.Discover on the resource (else 404); Relationship.Write on both ends for any suggestion to appear, plus Data.Read on MongoDB collections, whose field names come from documents. Otherwise an empty list | No |
 | relationship-suggestion dismissal POST | Relationship.Write on both endpoints | Yes |
 | catalog refresh (native foreign keys) | As discover POST; keys are recorded only between tables the source's read identity can see | Part of `source.discovered` |

@@ -1,5 +1,5 @@
 # Credential management
-Status: approved direction; concrete schema and API subject to ADR. Fallback shared read-only; expanded personal and shared. No OpenBao, Vault or external secret manager dependency.
+Status: implemented as E5–E7 and E12 (ADR 0025 in the code repository), switched on by `Unity:PersonalCredentials:Enabled`. Fallback shared read-only; expanded personal and shared. No OpenBao, Vault or external secret manager dependency.
 
 ## Storage and ownership
 Use ASP.NET Core Data Protection with dedicated credential purpose and context binding (project/source/binding/purpose/version); persist encrypted payloads in Unity PostgreSQL. Separate typed allowlisted connection configuration from secrets. Never accept arbitrary connection strings or endpoint overrides from credentials. Protect persistent key ring at rest with separately provisioned certificate/key material and restrictive filesystem permissions; explicitly configure protection when persisting keys. Back up database and key ring/protection material securely and separately; test restore and key rotation. Retain needed old keys until payloads reprotected; never delete keys blindly. Host compromise can expose secrets; minimize plaintext lifetime, never log or return secrets. Use native drivers, no custom crypto.

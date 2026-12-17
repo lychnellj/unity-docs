@@ -29,7 +29,14 @@ Paths relative to base. M = mandatory, S = stretch, R = roadmap. Collection resp
 | GET/POST | /projects/{projectId}/sources | List sources with reader or management projection / register source | M |
 | GET/PATCH/DELETE | /sources/{id} | Read authorised source summary / update or remove as source manager | M |
 | POST | /sources/{id}/test | Connection test | M |
-| PUT | /sources/{id}/credentials | Replace credentials | M |
+| PUT | /sources/{id}/credentials | Replace the shared credential (created if the source has none) |
+| GET/PUT/DELETE | /sources/{id}/credentials/me | Own personal credential: metadata only, `{username,password}` to write, never a secret back (E5, ADR 0025) | E5 |
+| POST | /sources/{id}/credentials/me/test | Connection test with the caller's own credential | E5 |
+| PUT | /sources/{id}/credential-selection/me | `{identity: personal\|shared}` under a mixed policy; 409 when that identity has no credential | E6 |
+| PUT | /sources/{id}/credential-policy | `{policy: SharedOnly\|PersonalOnly\|PersonalOrShared}` with `If-Match`; ManageSources; personal policies need `Unity:PersonalCredentials:Enabled` | E6 |
+| GET | /sources/{id}/credentials | Binding metadata for all members (owner, enabled, version); ManageSources; no secrets | E6 |
+| POST | /sources/{id}/credentials/{bindingId}/disable, /enable | Disable or enable a personal binding; ManageSources; never read, use or replace | E6 |
+| GET | /projects/{projectId}/credential-sources | The sources the caller holds a discover grant on whose policy allows personal credentials, with their own status | E6 | M |
 | GET/POST | /sources/{id}/grants | List/create source grants | M |
 | GET/POST | /resources/{id}/grants | List/create resource grants | M |
 | DELETE | /grants/{id} | Revoke grant | M |
