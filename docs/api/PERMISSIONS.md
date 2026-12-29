@@ -6,9 +6,12 @@ Default deny. Authenticate, resolve verified organisation and project membership
 
 AccessGrant fields: Id, OrganisationId, ProjectId, ProjectMemberId XOR ProjectRole, SourceId, optional ResourceId, Permission, GrantedBy, GrantedAt; expiry stretch. Enforce same-tenant references, source ownership, unique grant tuple and transactional audit. Role and individual allows combine; source grants inherit to descendants; resource grants apply only to that resource. No explicit deny overrides initially; to exclude a child, replace broad grant with narrower grants. Revocation removes only that grant. Membership removal invalidates all its grants. No sibling access or relationship-derived access.
 
+Runtime.Read shows which services use a resource, as seen in imported traces (Unity ADR 0027). It is granted on a source or resource like the data permissions, and also needs Resource.Discover. No other permission implies it. Importing traces and setting host aliases are operator commands, not API operations; both are audited (`runtime.tracesImported`, `source.hostAliasesSet`).
+
 | Operation | Viewer ceiling | Member ceiling | ProjectAdmin ceiling |
 |---|---|---|---|
 | Resource.Discover, Data.Read | Yes | Yes | Yes |
+| Runtime.Read | Yes | Yes | Yes |
 | Metadata.Write, Tag.Write, Relationship.Write | No | Yes | Yes |
 | Data.Insert, Data.Update, Data.Delete (reserved) | No | Yes | Yes |
 | Source.Manage, Access.Manage | No | No | Yes, scoped authority |
@@ -46,6 +49,7 @@ All paths relative to /api/v1; authenticated unless login; all project/resource 
 | relationships create/update/delete/validate | Relationship.Write on both endpoints; governance; native immutable (409 to a writer, 404 to others) | Changes |
 | credentials/me (GET, PUT, DELETE, test), credential-selection/me | A member of the project; the policy must allow personal credentials; an administrator-disabled binding cannot be replaced, removed or enabled by its owner. A credential grants no Unity access and Unity grants give no native access; outsiders get the same 404 | Yes (`credential.personalSet`, `personalRemoved`, `selectionChanged`), never a secret |
 | credential-policy PUT, credentials GET, credentials/{id}/disable and enable | ManageSources authority in the project; metadata only, never a secret | Yes (`credential.policyChanged`, `personalDisabled`, `personalEnabled`) |
+| relationships/{id}/resolve POST | Resource.Discover and Data.Read on both endpoints, each with its own credential; governance; both rechecked before anything is returned. Any refusal answers the same concealed 404; an invalid or expired item locator answers 400 after authorisation | Audited as `reference.resolved`, `reference.unmatched` or `reference.noValue`, never the value |
 | relationship-suggestions GET | Resource.Discover on the resource (else 404); Relationship.Write on both ends for any suggestion to appear, plus Data.Read on MongoDB collections, whose field names come from documents. Otherwise an empty list | No |
 | relationship-suggestion dismissal POST | Relationship.Write on both endpoints | Yes |
 | catalog refresh (native foreign keys) | As discover POST; keys are recorded only between tables the source's read identity can see | Part of `source.discovered` |
