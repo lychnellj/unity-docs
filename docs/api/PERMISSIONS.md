@@ -6,9 +6,12 @@ Default deny. Authenticate, resolve verified organisation and project membership
 
 AccessGrant fields: Id, OrganisationId, ProjectId, ProjectMemberId XOR ProjectRole, SourceId, optional ResourceId, Permission, GrantedBy, GrantedAt; expiry stretch. Enforce same-tenant references, source ownership, unique grant tuple and transactional audit. Role and individual allows combine; source grants inherit to descendants; resource grants apply only to that resource. No explicit deny overrides initially; to exclude a child, replace broad grant with narrower grants. Revocation removes only that grant. Membership removal invalidates all its grants. No sibling access or relationship-derived access.
 
+Runtime.Read shows which services use a resource, as seen in imported traces (Unity ADR 0027). It is granted on a source or resource like the data permissions, and also needs Resource.Discover. No other permission implies it. Importing traces and setting host aliases are operator commands, not API operations; both are audited (`runtime.tracesImported`, `source.hostAliasesSet`).
+
 | Operation | Viewer ceiling | Member ceiling | ProjectAdmin ceiling |
 |---|---|---|---|
 | Resource.Discover, Data.Read | Yes | Yes | Yes |
+| Runtime.Read | Yes | Yes | Yes |
 | Metadata.Write, Tag.Write, Relationship.Write | No | Yes | Yes |
 | Data.Insert, Data.Update, Data.Delete (reserved) | No | Yes | Yes |
 | Source.Manage, Access.Manage | No | No | Yes, scoped authority |
