@@ -54,6 +54,7 @@ Paths relative to base. M = mandatory, S = stretch, R = roadmap. Collection resp
 | GET | /resources/{id}/graph | Bounded graph: `?depth=1\|2`, at most 50 nodes and 100 edges, rate limited per user (F13, ADR 0013) | M |
 | POST | /projects/{projectId}/relationships | Create manual relationship | M |
 | PATCH/DELETE | /relationships/{id} | Edit/remove manual relationship | M |
+| POST | /relationships/{id}/resolve | Follow a relationship from one source item: `{itemLocator}` in, `{relationshipId, retrievedAt, outcome: found\|no-match\|no-value, target}` out; at most 10 matches, one shared 15 s budget, 60 a minute per user, `no-store` (E8–E11, ADR 0024) | E8 |
 | POST | /relationships/{id}/validate | Structural validation (manual links only; native links answer 409) | M |
 | GET | /resources/{id}/relationship-suggestions | Name-and-type relationship suggestions, never stored (F18, ADR 0020) | E4 |
 | POST | /projects/{projectId}/relationship-suggestions/dismissals | Dismiss one suggestion for the project | E4 |
