@@ -4,7 +4,7 @@ Status: implemented and verified on 2026-12-09 (CI runs #18 and #19 passed the f
 
 ## Scope delivered
 
-- **Bounded graph read.** `GET /resources/{id}/graph?depth=1|2` returns `{rootId, depth, nodes, edges, truncated}`:
+- **Bounded graph read.** `GET /resources/{id}/graph?depth=1|2` returns `{rootId, depth, nodes, edges, truncated}` (Unity ADR 0027 later added `runtime`):
   - at most 50 nodes and 100 edges, with 200 stored edges examined per node;
   - a ten-second verification budget;
   - `no-store`, rate limited per user to 60 reads a minute.
