@@ -90,8 +90,8 @@ Say: Unity is self-hosted and starts with one Compose command. Production is HTT
 
 ### 4. The relationship graph (2 min)
 
-- Click **Open graph**. Orders sits in the middle with customers, addresses, order items and shipments.
-- Click **customers**, then **Expand neighbours**. Its other neighbours appear.
+- Click **Open graph**. Orders sits in the middle, linked to tables in PostgreSQL, invoices in SQL Server, reviews in MongoDB and the document bucket in S3. Foreign keys are native; the links between databases are manual.
+- Click **customers**, then **Expand neighbours**. Payments appears, along with the links customers shares with the resources already shown.
 - Point out the source and kind filters, and that the panel on the right lists the same relationships for keyboard users.
 - Say: every node and edge is checked against the viewer's access on both ends. Hidden neighbours leave no trace.
 
@@ -100,7 +100,7 @@ Say: Unity is self-hosted and starts with one Compose command. Production is HTT
 - In the sidebar, expand **Playground support** and open **support_tickets**. Show the **Documents preview**: nested documents, kept as documents.
 - Scroll to **Suggested relationships**. Say: MongoDB declares no references, so Unity suggests them from field names and types (`order_id` names `orders` and has the type of its key). It says why, and that values are not compared. Nothing is stored until a person accepts.
 - **Accept** `support_tickets.order_id → orders.id`. It becomes an ordinary manual relationship from MongoDB to PostgreSQL.
-- **Open graph**: the accepted link is solid, the remaining suggestions are dashed.
+- **Open graph**: the accepted link is solid, the remaining suggestions are dashed. The other cross-database links were saved when the stack first started; support tickets were left for this step.
 - Optional, if time allows: expand **Playground documents**, open **shop-documents**, then **receipts** and **1001.txt**. Say: object storage is browsed folder by folder, with keys exactly as stored; a text object shows its first 4 KB as text, and nothing is downloaded.
 
 ### 6. Search and tags (1.5 min)
@@ -128,7 +128,7 @@ Say: Unity is self-hosted and starts with one Compose command. Production is HTT
 | The stack does not start or the app is unhealthy | `docker compose -p unity-fixtures -f compose.yml -f compose.fixtures.yml logs app`. If it cannot be fixed within a minute, play the fallback video. |
 | The browser warns about the certificate | Continue past the warning for localhost; afterwards trust the CA in `.local-certs/`. |
 | A port is already in use | Stop the other Docker project (`docker ps`), then `up --wait` again. |
-| The Playground project is missing or has the old tables | The playground volumes predate the web shop: `down -v` and `up --wait`. Startup creates the project again. |
+| The Playground project is missing or has the old tables | The playground volumes predate the current data: `down -v` and `up --wait`. Startup creates the project again. |
 | Sign-in shows **Choose an organisation** instead of the switcher | The account belongs to more than one organisation, which happens after running the test suites. Choose **Unity sample organisation**, then **Playground**; reset the stack before the next run. |
 | No Native relationships on orders | Signed in as someone without access, or the catalog was not refreshed. As `projectadmin`: **Manage project → Sources → Playground shop → Refresh catalog**. |
 | No suggestions | Only people who can edit relationships see them, and MongoDB needs Data.Read. Use `projectadmin`. A suggestion accepted or dismissed in an earlier run is gone: run `demo.spec.ts`, or reset the stack. |
