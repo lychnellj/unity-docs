@@ -51,7 +51,8 @@ Paths relative to base. M = mandatory, S = stretch, R = roadmap. Collection resp
 | GET | /resources/{id}/tags | Tags on one resource, with whether the caller may assign and create tags (F18) | M |
 | PUT/DELETE | /resources/{id}/tags/{tagId} | Assign/remove tag | M |
 | GET | /resources/{id}/relationships | Visible relationships | M |
-| GET | /resources/{id}/graph | Bounded graph: `?depth=1\|2`, at most 50 nodes and 100 edges, rate limited per user (F13, ADR 0013) | M |
+| GET | /resources/{id}/graph | Bounded graph: `?depth=1\|2`, at most 50 nodes and 100 edges, rate limited per user (F13, ADR 0013). `runtime` holds the services seen using those nodes, at most 20 services and 60 usages (ADR 0027) | M |
+| GET | /resources/{id}/usage | Services seen using a resource in imported traces from the last 30 days: calls, first and last seen and example trace IDs per operation, at most 20 services (ADR 0027) | M |
 | POST | /projects/{projectId}/relationships | Create manual relationship | M |
 | PATCH/DELETE | /relationships/{id} | Edit/remove manual relationship | M |
 | POST | /relationships/{id}/resolve | Follow a relationship from one source item: `{itemLocator}` in, `{relationshipId, retrievedAt, outcome: found\|no-match\|no-value, target}` out; at most 10 matches, one shared 15 s budget, 60 a minute per user, `no-store` (E8–E11, ADR 0024) | E8 |

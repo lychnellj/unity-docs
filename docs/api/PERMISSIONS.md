@@ -45,7 +45,8 @@ All paths relative to /api/v1; authenticated unless login; all project/resource 
 | tags GET | Filter by authorised resources; no hidden counts | No |
 | tags create/update/delete | Tag.Write within affected scope; shared tag changes require authority over every affected assignment or scoped admin | Yes |
 | resource tag PUT/DELETE | Resource.Discover + Tag.Write | Yes |
-| relationships/graph GET | Resource.Discover on both endpoints and edge policy | No |
+| relationships/graph GET | Resource.Discover on both endpoints and edge policy; services seen in traces only for nodes with Runtime.Read | No |
+| resources/{id}/usage GET | Resource.Discover + Runtime.Read; governance. Any refusal answers the same concealed 404 | No |
 | relationships create/update/delete/validate | Relationship.Write on both endpoints; governance; native immutable (409 to a writer, 404 to others) | Changes |
 | relationships/{id}/resolve POST | Resource.Discover and Data.Read on both endpoints, each with its own credential; governance; both rechecked before anything is returned. Any refusal answers the same concealed 404; an invalid or expired item locator answers 400 after authorisation | Audited as `reference.resolved`, `reference.unmatched` or `reference.noValue`, never the value |
 | relationship-suggestions GET | Resource.Discover on the resource (else 404); Relationship.Write on both ends for any suggestion to appear, plus Data.Read on MongoDB collections, whose field names come from documents. Otherwise an empty list | No |
